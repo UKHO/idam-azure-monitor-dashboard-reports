@@ -24,6 +24,11 @@ locals {
     "live" = "a91d4e07-6c3b-4f25-8e7a-0d5b2c9f1e84"
   }
 
+  agent_identity_registrations_report_workbook_id = {
+    "dev"  = "ab8c6d9b-7130-4a49-9f6b-5f0d6c055984",
+    "live" = "acbebfaa-acb4-4c74-b048-176ee0aa3573"
+  }
+
   # IP addresses considered trusted in the Multi-IP Sessions report.
   # Listed (without the friendly names) in the workbook's "Show Allowlist" box; change via PR only.
   # Each entry can be:
@@ -121,6 +126,13 @@ locals {
     (local.browser_mfa_gaps_report_workbook_id[local.environment]) = {
       display_name       = "Browser MFA Gaps by Application Report"
       template_file_path = "browser_mfa_gaps_report.json.tmpl"
+      variables = {
+        law_resource_id = var.law_resource_id
+      }
+    },
+    (local.agent_identity_registrations_report_workbook_id[local.environment]) = {
+      display_name       = "Agent Identity Registrations Report"
+      template_file_path = "agent_identity_registrations_report.json.tmpl"
       variables = {
         law_resource_id = var.law_resource_id
       }
