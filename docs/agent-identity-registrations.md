@@ -27,6 +27,8 @@ The report has one **Time Range** parameter (default 30 days) and four sections:
 - **Credential, Consent, Permission and Owner Changes on Agents** — added secrets, certificates and federated credentials, consent, app role assignments, delegated permission grants, directory role assignments, and owner changes on agent objects. Selecting a row shows the full correlated audit events.
 - **Diagnostics** — every combination of `Category`, `OperationName` and `agentType` seen in `AuditLogs`. Use it to confirm the field is reaching the workspace and which values it carries.
 
+With [Sprint Review Mode](README.md#sprint-review-mode) **On**, the UPNs of users who created or changed agents are pseudonymised and the correlation ID drill-downs are hidden. Agent names are still shown, because they don't identify a person.
+
 ## How agents are identified
 
 Entra doesn't log agents as a separate object type. They are logged as the identity type they are built on, with an `agentType` property on the audit record:
