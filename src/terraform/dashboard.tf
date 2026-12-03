@@ -29,7 +29,13 @@ locals {
     "live" = "acbebfaa-acb4-4c74-b048-176ee0aa3573"
   }
 
-  # IP addresses considered trusted in the Multi-IP Sessions report.
+  country_hopping_report_workbook_id = {
+    "dev"  = "1a538a0e-31e6-46ec-9e04-9c40efc4db0d",
+    "live" = "4514420d-1765-47d2-8b9d-2c808e66ae9c"
+  }
+
+  # IP addresses considered trusted (corporate egress / VPN) in the Multi-IP Sessions and
+  # Country Hopping reports.
   # Listed (without the friendly names) in the workbook's "Show Allowlist" box; change via PR only.
   # Each entry can be:
   #   - a single IP                 "51.141.5.62"
@@ -135,6 +141,15 @@ locals {
       template_file_path = "agent_identity_registrations_report.json.tmpl"
       variables = {
         law_resource_id = var.law_resource_id
+      }
+    },
+    (local.country_hopping_report_workbook_id[local.environment]) = {
+      display_name       = "Country Hopping Report"
+      template_file_path = "country_hopping_report.json.tmpl"
+      variables = {
+        law_resource_id        = var.law_resource_id
+        ip_allowlist_condition = local.multi_ip_sessions_ip_allowlist_condition
+        ip_allowlist_markdown  = local.multi_ip_sessions_ip_allowlist_markdown
       }
     }
   }

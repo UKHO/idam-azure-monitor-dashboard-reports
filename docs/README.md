@@ -14,6 +14,7 @@ Use this page as a contents page: it gives a one-line summary of each report and
 | [Multi-IP Sessions](multi-ip-sessions.md)                       | Live   | Finds Entra ID sessions used from more than one IP address, as a lead for session hijacking (for example AiTM phishing) after MFA has succeeded.                                                          |
 | [Browser MFA Gaps by Application](browser-mfa-gaps.md)          | Live   | For a chosen set of protected applications, shows which browsers are signing in without MFA, to find applications reachable without MFA.                                                                  |
 | [Agent Identity Registrations](agent-identity-registrations.md) | Live   | Shows AI agent identities (Entra Agent ID) being registered, signing in, and being granted consent or permissions.                                                                                        |
+| [Country Hopping](country-hopping.md)                           | Live   | Finds users whose consecutive sign-ins come from different countries within a short window, filtering out allowlisted VPN and office egress IPs.                                                          |
 
 ## Environments
 
