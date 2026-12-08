@@ -46,7 +46,7 @@ The report treats an audit target as an agent when either:
 1. its `agentType` is set to anything other than `notAgentic`, or
 2. as a fallback, its object ID has signed in with an agent `agentType` in `AADServicePrincipalSignInLogs`, `SigninLogs` or `AADNonInteractiveUserSignInLogs`. These rows show as `Unknown (matched via sign-in logs)`.
 
-In the user sign-in tables, an agentic sign-in doesn't mean the signed-in user is an agent. The report only treats the user (`UserId`) as the agent when `Agent.agentSubjectType` is `agentIDuser`. Otherwise it uses the calling agent's service principal ID, falling back to its `AppId`. When **Sprint Review Mode** is On, agent user account names in the sign-in grid are replaced with pseudonyms.
+In the user sign-in tables, an agentic sign-in doesn't mean the signed-in user is an agent. The report only treats the user (`UserId`) as the agent when `Agent.agentSubjectType` is `agentIDuser`. Otherwise it uses the calling agent's service principal ID. If that is missing, the client ID (`AppId`) is resolved to a service principal object ID using `AADServicePrincipalSignInLogs`. Client IDs that can't be resolved are kept separate as `unresolved-appid:<AppId>`, so they are never matched against directory object IDs. When **Sprint Review Mode** is On, agent user account names in the sign-in grid are replaced with pseudonyms.
 
 The report doesn't filter on `Category`, because Microsoft's docs disagree on its values (agent user accounts are logged under User Management, the others under ApplicationManagement).
 
